@@ -1,0 +1,568 @@
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>მათემატიკის კურსების რეკომენდატორი</title>
+<meta name="claude:search" content="ქართულენოვანი ვებ-პროტოტიპი, რომელიც 1-12 კლასის მოსწავლეს მათემატიკის კურსებს ურჩევს კლასის, დონის, თემების, ფორმატისა და მიზნის მიხედვით. ყოველ შედეგს აქვს ქულის დაშლა კომპონენტებად და ახსნა; წონების ლაბორატორიაში ალგორითმის წონები იცვლება. Content-based recommender, course finder, საბაკალავრო პროექტის დემო.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@600;700&display=swap">
+
+<style>
+/* განლაგება: ზევით მუქი ზოლი სათაურით; ქვევით ორი სვეტი - პროფილის ფორმა (sticky) და შედეგები.
+   ფერები პრეზენტაციის პალიტრიდან: მუქი ლურჯი, ზურმუხტისფერი, ოქროსფერი, თბილი ნეიტრალები. */
+:root {
+  --bg: #f7f6f1; --surface: #ffffff; --surface-2: #edebe3; --line: #d9d6ca;
+  --ink: #14233a; --muted: #5a6677; --accent: #1f7a74; --accent-ink: #ffffff; --gold: #b7791f;
+  --top-bg: #14233a; --top-ink: #f7f6f1; --top-muted: #b9c3d1; --focus: #e3a93a;
+  --c-topic: #1f7a74; --c-level: #2f5d9e; --c-grade: #c9822b; --c-format: #8a5fb0; --c-goal: #c4573f; --c-rating: #6d7f4f;
+  --good: #2e7d4f; --warn: #a8641b;
+  --f-display: "Noto Serif Georgian", Georgia, serif;
+  --f-body: "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1a2b; --surface: #17263c; --surface-2: #1d2f49; --line: #2c4060;
+    --ink: #eef0ea; --muted: #a2afc0; --accent: #4fc0b6; --accent-ink: #0f1a2b; --gold: #e3a93a;
+    --top-bg: #0a1424; --top-ink: #f7f6f1; --top-muted: #9fb0c6; --focus: #e3a93a;
+    --c-topic: #4fc0b6; --c-level: #6f9be0; --c-grade: #e3a93a; --c-format: #b58ddc; --c-goal: #ef8a70; --c-rating: #a3b97c;
+    --good: #6fcf97; --warn: #e3a93a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1a2b; --surface: #17263c; --surface-2: #1d2f49; --line: #2c4060;
+  --ink: #eef0ea; --muted: #a2afc0; --accent: #4fc0b6; --accent-ink: #0f1a2b; --gold: #e3a93a;
+  --top-bg: #0a1424; --top-ink: #f7f6f1; --top-muted: #9fb0c6; --focus: #e3a93a;
+  --c-topic: #4fc0b6; --c-level: #6f9be0; --c-grade: #e3a93a; --c-format: #b58ddc; --c-goal: #ef8a70; --c-rating: #a3b97c;
+  --good: #6fcf97; --warn: #e3a93a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--f-body); }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.top { background: var(--top-bg); color: var(--top-ink); padding-block: 28px 30px; }
+.top-in { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+.top h1 { font-size: clamp(1.45rem, 3.2vw, 2.1rem); }
+.eyebrow { margin: 0 0 6px; font-size: .78rem; letter-spacing: .06em; color: var(--focus); font-weight: 600; }
+.sub { margin: 8px 0 0; color: var(--top-muted); max-width: 62ch; }
+
+.layout { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 24px; padding-block: 24px 8px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; position: sticky; top: 12px; display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 860px) { .panel { position: static; } }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.panel h2 { font-size: 1.1rem; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-weight: 600; font-size: .86rem; padding: 0; margin-bottom: 8px; }
+.hint { font-weight: 400; color: var(--muted); font-size: .8rem; }
+.note { margin: 0; font-size: .8rem; color: var(--muted); }
+
+.grades { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt span { display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: .9rem; text-align: center; transition: background .12s, border-color .12s; }
+.opt input:hover + span { border-color: var(--accent); }
+.opt input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips .opt span { min-height: 34px; border-radius: 999px; padding: 4px 12px; font-size: .84rem; }
+
+.btn { font: inherit; font-size: .86rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.ghost { background: transparent; color: var(--top-ink); border-color: rgba(255,255,255,.3); }
+.btn.link { border: 0; background: none; color: var(--accent); padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+
+.res-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+.results h2 { font-size: 1.25rem; }
+.res-meta { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.filters label { display: flex; flex-direction: column; gap: 3px; font-size: .76rem; color: var(--muted); font-weight: 500; }
+.filters label.grow { flex: 1 1 160px; min-width: 0; }
+select, input[type="search"] { font: inherit; font-size: .88rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .76rem; color: var(--muted); margin-bottom: 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+.cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 4px 14px; }
+.rank { font-family: var(--f-display); font-size: 1.35rem; color: var(--gold); font-weight: 700; line-height: 1.2; }
+.card h3 { font-size: 1.02rem; font-family: var(--f-body); font-weight: 600; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.badge { font-size: .74rem; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink); white-space: nowrap; }
+.badge.demo { background: transparent; border: 1px dashed var(--warn); color: var(--warn); }
+.score { text-align: right; min-width: 64px; }
+.score b { font-family: var(--f-display); font-size: 1.5rem; display: block; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.score small { color: var(--muted); font-size: .72rem; }
+.stack { grid-column: 2 / -1; display: flex; height: 9px; border-radius: 5px; overflow: hidden; background: var(--surface-2); margin-top: 8px; }
+.stack i { display: block; height: 100%; }
+.why { grid-column: 2 / -1; margin: 6px 0 0; font-size: .86rem; color: var(--muted); }
+.acts { grid-column: 2 / -1; display: flex; gap: 14px; margin-top: 4px; flex-wrap: wrap; }
+.acts a, .acts button { font-size: .84rem; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-family: inherit; }
+@media (max-width: 520px) { .card { grid-template-columns: 26px minmax(0, 1fr); } .score { grid-column: 2; text-align: left; display: flex; gap: 6px; align-items: baseline; } .score b { font-size: 1.25rem; } }
+
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r); padding: 22px; color: var(--muted); }
+.lab { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.lab summary { cursor: pointer; padding: 13px 16px; font-weight: 600; }
+.lab-body { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; }
+.sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 22px; }
+.sl label { display: flex; justify-content: space-between; font-size: .84rem; gap: 8px; }
+.sl input[type=range] { width: 100%; accent-color: var(--accent); }
+.sl .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.formula { margin: 0; font-family: var(--f-display); color: var(--muted); }
+
+dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 32px); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); padding: 0; }
+dialog::backdrop { background: rgba(8, 14, 26, .55); }
+.dlg { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; }
+.dlg h3 { font-size: 1.2rem; }
+.dlg table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.dlg th, .dlg td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.dlg th { color: var(--muted); font-weight: 500; font-size: .78rem; }
+.tw { overflow-x: auto; }
+.dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: .88rem; }
+.dl dt { color: var(--muted); } .dl dd { margin: 0; overflow-wrap: anywhere; }
+.foot { padding-block: 20px 32px; color: var(--muted); font-size: .82rem; }
+.foot p { margin: 0; max-width: 90ch; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+</style>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <p class="eyebrow">საბაკალავრო პროექტი · პროტოტიპი v0.1</p>
+      <h1>მათემატიკის კურსების რეკომენდატორი</h1>
+      <p class="sub">1-12 კლასის მოსწავლეებისთვის. მიუთითეთ პროფილი და სისტემა დაგიხარისხებთ კურსებს, თითოეული შედეგის ახსნით.</p>
+    </div>
+    <button class="btn ghost" id="theme-toggle" type="button" aria-label="თემის შეცვლა">◐ თემა</button>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <form id="profile" class="panel" autocomplete="off" aria-label="მოსწავლის პროფილი">
+    <div class="panel-head"><h2>მოსწავლის პროფილი</h2><button class="btn link" id="reset" type="button">გასუფთავება</button></div>
+
+    <fieldset>
+      <legend>კლასი</legend>
+      <div class="grades" id="grade-group" role="radiogroup" aria-label="კლასი"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>დონე</legend>
+      <div class="seg" id="level-group" role="radiogroup" aria-label="დონე"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>ინტერესის თემები <span class="hint">(რამდენიც გსურთ)</span></legend>
+      <div class="chips" id="topic-group"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>სასურველი ფორმატი <span class="hint">(არასავალდებულო)</span></legend>
+      <div class="chips" id="format-group"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>მიზანი</legend>
+      <div class="chips" id="goal-group" role="radiogroup" aria-label="მიზანი"></div>
+    </fieldset>
+    <p class="note">მონაცემები მხოლოდ თქვენს ბრაუზერშია; სერვერზე არაფერი იგზავნება.</p>
+  </form>
+
+  <section class="results" aria-live="polite">
+    <div class="res-head">
+      <div>
+        <h2 id="res-title">რეკომენდაციები</h2>
+        <p class="res-meta" id="res-meta"></p>
+      </div>
+      <div class="filters">
+        <label>ენა
+          <select id="f-lang"><option value="">ყველა</option><option value="ka">ქართული</option><option value="en">English</option></select>
+        </label>
+        <label>მინ. შეფასება
+          <select id="f-rating"><option value="0">ნებისმიერი</option><option value="4">4.0+</option><option value="4.5">4.5+</option></select>
+        </label>
+        <label>რაოდენობა
+          <select id="f-k"><option value="5">5</option><option value="10" selected>10</option><option value="30">ყველა</option></select>
+        </label>
+        <label class="grow">ძებნა სახელით
+          <input id="f-q" type="search" placeholder="მაგ. განტოლებები">
+        </label>
+      </div>
+    </div>
+    <div class="legend" id="legend" aria-hidden="true"></div>
+    <ol class="cards" id="cards"></ol>
+    <div class="empty" id="empty" hidden></div>
+
+    <details class="lab" id="lab">
+      <summary>წონების ლაბორატორია <span class="hint">ალგორითმის წონების შეცვლა და შედეგის გადალაგება</span></summary>
+      <div class="lab-body">
+        <div class="presets">
+          <button class="btn" type="button" data-preset="extended6">გაფართოებული (6 კომპონენტი)</button>
+          <button class="btn" type="button" data-preset="original5">საწყისი მოდელი (დავალება 2)</button>
+          <button class="btn" type="button" data-preset="equal">ტოლი წონები</button>
+        </div>
+        <div class="sliders" id="sliders"></div>
+        <p class="note" id="w-note"></p>
+        <p class="formula">S = Σ w<sub>i</sub>·C<sub>i</sub> &nbsp;(i = T, L, G, F, O, R)</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><b>მონაცემთა შესახებ.</b> ბაზაში 68 ჩანაწერია: 20 რეალური Khan Academy კურსი და 48 „ნიმუშის“ ჩანაწერი ქართული სასწავლო გეგმის თემატიკით. ნიმუშებს ბმული არ აქვს და საბოლოო ვერსიაში რეალური ქართულენოვანი რესურსებით უნდა ჩანაცვლდეს. ყველა შეფასება საწყისი ნიმუშია.</p>
+</footer>
+
+<dialog id="detail"></dialog>
+
+
+<script>
+window.COURSES_DATA = {"meta": {"version": "0.1", "count": 68, "note": "kind=demo ჩანაწერები და ყველა rating საწყისი ნიმუშია; საბოლოო ვერსიაში ექსპერტულად დასაზუსტებელია."}, "vocab": {"topics": {"num": "რიცხვები და მოქმედებები", "frac": "წილადები", "dec": "ათწილადები და პროცენტი", "eq": "განტოლებები და უტოლობები", "alg": "ალგებრული გამოსახულებები", "geo": "გეომეტრია", "func": "ფუნქციები და გრაფიკები", "stat": "ალბათობა და სტატისტიკა", "word": "ტექსტური ამოცანები", "trig": "ტრიგონომეტრია", "calc": "წარმოებული და ინტეგრალი", "olymp": "ოლიმპიადური ამოცანები", "meas": "გაზომვები"}, "formats": {"video": "ვიდეო", "practice": "ამოცანები", "test": "ტესტები", "game": "თამაში"}, "goals": {"reinforce": "ცოდნის გამყარება", "exam": "გამოცდისთვის მომზადება", "advance": "გაღრმავება"}, "levels": {"1": "საბაზისო", "2": "საშუალო", "3": "გაღრმავებული"}}, "courses": [{"title": "Early math (ადრეული მათემატიკა)", "provider": "Khan Academy", "grade_min": 1, "grade_max": 2, "level": 1, "topics": ["num", "meas", "geo"], "format": ["video", "practice", "game"], "goal": ["reinforce"], "rating": 4.5, "language": "en", "url": "https://www.khanacademy.org/math/early-math", "source": "Khan Academy", "kind": "platform", "id": "c001"}, {"title": "1st grade math (1-ლი კლასი)", "provider": "Khan Academy", "grade_min": 1, "grade_max": 1, "level": 1, "topics": ["num", "meas", "geo"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.6, "language": "en", "url": "https://www.khanacademy.org/math/cc-1st-grade-math", "source": "Khan Academy", "kind": "platform", "id": "c002"}, {"title": "2nd grade math (მე-2 კლასი)", "provider": "Khan Academy", "grade_min": 2, "grade_max": 2, "level": 1, "topics": ["num", "meas", "geo"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.6, "language": "en", "url": "https://www.khanacademy.org/math/cc-2nd-grade-math", "source": "Khan Academy", "kind": "platform", "id": "c003"}, {"title": "3rd grade math (მე-3 კლასი)", "provider": "Khan Academy", "grade_min": 3, "grade_max": 3, "level": 1, "topics": ["num", "frac", "geo", "meas"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.6, "language": "en", "url": "https://www.khanacademy.org/math/cc-third-grade-math", "source": "Khan Academy", "kind": "platform", "id": "c004"}, {"title": "4th grade math (მე-4 კლასი)", "provider": "Khan Academy", "grade_min": 4, "grade_max": 4, "level": 1, "topics": ["num", "frac", "geo", "meas"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.6, "language": "en", "url": "https://www.khanacademy.org/math/cc-fourth-grade-math", "source": "Khan Academy", "kind": "platform", "id": "c005"}, {"title": "5th grade math (მე-5 კლასი)", "provider": "Khan Academy", "grade_min": 5, "grade_max": 5, "level": 2, "topics": ["dec", "frac", "geo", "meas"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.6, "language": "en", "url": "https://www.khanacademy.org/math/cc-fifth-grade-math", "source": "Khan Academy", "kind": "platform", "id": "c006"}, {"title": "6th grade math (მე-6 კლასი)", "provider": "Khan Academy", "grade_min": 6, "grade_max": 6, "level": 2, "topics": ["num", "eq", "stat", "geo", "word"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.6, "language": "en", "url": "https://www.khanacademy.org/math/cc-sixth-grade-math", "source": "Khan Academy", "kind": "platform", "id": "c007"}, {"title": "7th grade math (მე-7 კლასი)", "provider": "Khan Academy", "grade_min": 7, "grade_max": 7, "level": 2, "topics": ["dec", "eq", "geo", "stat"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.6, "language": "en", "url": "https://www.khanacademy.org/math/cc-seventh-grade-math", "source": "Khan Academy", "kind": "platform", "id": "c008"}, {"title": "8th grade math (მე-8 კლასი)", "provider": "Khan Academy", "grade_min": 8, "grade_max": 8, "level": 2, "topics": ["eq", "func", "geo", "alg"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.6, "language": "en", "url": "https://www.khanacademy.org/math/cc-eighth-grade-math", "source": "Khan Academy", "kind": "platform", "id": "c009"}, {"title": "Arithmetic (არითმეტიკა)", "provider": "Khan Academy", "grade_min": 3, "grade_max": 6, "level": 1, "topics": ["num", "frac", "dec"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.5, "language": "en", "url": "https://www.khanacademy.org/math/arithmetic", "source": "Khan Academy", "kind": "platform", "id": "c010"}, {"title": "Basic geometry and measurement", "provider": "Khan Academy", "grade_min": 4, "grade_max": 7, "level": 1, "topics": ["geo", "meas"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.4, "language": "en", "url": "https://www.khanacademy.org/math/basic-geo", "source": "Khan Academy", "kind": "platform", "id": "c011"}, {"title": "Pre-algebra (ალგებრის წინარე)", "provider": "Khan Academy", "grade_min": 6, "grade_max": 8, "level": 2, "topics": ["alg", "eq", "num", "frac"], "format": ["video", "practice"], "goal": ["reinforce", "advance"], "rating": 4.5, "language": "en", "url": "https://www.khanacademy.org/math/pre-algebra", "source": "Khan Academy", "kind": "platform", "id": "c012"}, {"title": "Algebra basics", "provider": "Khan Academy", "grade_min": 7, "grade_max": 9, "level": 1, "topics": ["alg", "eq"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.5, "language": "en", "url": "https://www.khanacademy.org/math/algebra-basics", "source": "Khan Academy", "kind": "platform", "id": "c013"}, {"title": "Algebra 1", "provider": "Khan Academy", "grade_min": 8, "grade_max": 10, "level": 2, "topics": ["alg", "eq", "func", "word"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.7, "language": "en", "url": "https://www.khanacademy.org/math/algebra", "source": "Khan Academy", "kind": "platform", "id": "c014"}, {"title": "Geometry", "provider": "Khan Academy", "grade_min": 9, "grade_max": 10, "level": 2, "topics": ["geo"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.5, "language": "en", "url": "https://www.khanacademy.org/math/geometry", "source": "Khan Academy", "kind": "platform", "id": "c015"}, {"title": "Algebra 2", "provider": "Khan Academy", "grade_min": 10, "grade_max": 11, "level": 3, "topics": ["alg", "func", "eq"], "format": ["video", "practice", "test"], "goal": ["advance", "exam"], "rating": 4.6, "language": "en", "url": "https://www.khanacademy.org/math/algebra2", "source": "Khan Academy", "kind": "platform", "id": "c016"}, {"title": "Trigonometry", "provider": "Khan Academy", "grade_min": 10, "grade_max": 12, "level": 3, "topics": ["trig", "func"], "format": ["video", "practice"], "goal": ["advance"], "rating": 4.5, "language": "en", "url": "https://www.khanacademy.org/math/trigonometry", "source": "Khan Academy", "kind": "platform", "id": "c017"}, {"title": "Precalculus", "provider": "Khan Academy", "grade_min": 11, "grade_max": 12, "level": 3, "topics": ["func", "trig", "alg"], "format": ["video", "practice", "test"], "goal": ["advance", "exam"], "rating": 4.6, "language": "en", "url": "https://www.khanacademy.org/math/precalculus", "source": "Khan Academy", "kind": "platform", "id": "c018"}, {"title": "Statistics and probability", "provider": "Khan Academy", "grade_min": 7, "grade_max": 12, "level": 2, "topics": ["stat"], "format": ["video", "practice"], "goal": ["reinforce", "advance"], "rating": 4.6, "language": "en", "url": "https://www.khanacademy.org/math/statistics-probability", "source": "Khan Academy", "kind": "platform", "id": "c019"}, {"title": "AP Calculus AB", "provider": "Khan Academy", "grade_min": 11, "grade_max": 12, "level": 3, "topics": ["calc", "func"], "format": ["video", "practice", "test"], "goal": ["advance", "exam"], "rating": 4.7, "language": "en", "url": "https://www.khanacademy.org/math/ap-calculus-ab", "source": "Khan Academy", "kind": "platform", "id": "c020"}, {"title": "ათვლა და მოქმედებები 100-ის ფარგლებში (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 1, "grade_max": 3, "level": 1, "topics": ["num"], "format": ["video", "game"], "goal": ["reinforce"], "rating": 3.7, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c021"}, {"title": "ფიგურები და გაზომვა დაწყებითში (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 1, "grade_max": 4, "level": 1, "topics": ["geo", "meas"], "format": ["video", "game"], "goal": ["reinforce"], "rating": 4.2, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c022"}, {"title": "გამრავლების ტაბულა თამაშებით (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 2, "grade_max": 4, "level": 1, "topics": ["num"], "format": ["game", "practice"], "goal": ["reinforce"], "rating": 4.2, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c023"}, {"title": "გამრავლების ტაბულა თამაშებით (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 2, "grade_max": 4, "level": 2, "topics": ["num"], "format": ["game", "practice"], "goal": ["reinforce"], "rating": 4.6, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c024"}, {"title": "წილადების პირველი ნაბიჯები (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 3, "grade_max": 5, "level": 1, "topics": ["frac"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 3.7, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c025"}, {"title": "წილადების პირველი ნაბიჯები (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 3, "grade_max": 5, "level": 2, "topics": ["frac"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 3.9, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c026"}, {"title": "ტექსტური ამოცანები დაწყებით საფეხურზე (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 2, "grade_max": 5, "level": 1, "topics": ["word", "num"], "format": ["practice", "test"], "goal": ["reinforce"], "rating": 4.3, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c027"}, {"title": "ტექსტური ამოცანები დაწყებით საფეხურზე (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 2, "grade_max": 5, "level": 2, "topics": ["word", "num"], "format": ["practice", "test"], "goal": ["reinforce"], "rating": 4.3, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c028"}, {"title": "ათწილადები და პროცენტი (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 5, "grade_max": 7, "level": 1, "topics": ["dec", "num"], "format": ["video", "practice"], "goal": ["reinforce", "advance"], "rating": 4.5, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c029"}, {"title": "ათწილადები და პროცენტი (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 5, "grade_max": 7, "level": 2, "topics": ["dec", "num"], "format": ["video", "practice"], "goal": ["reinforce", "advance"], "rating": 4.3, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c030"}, {"title": "ათწილადები და პროცენტი (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 5, "grade_max": 7, "level": 3, "topics": ["dec", "num"], "format": ["video", "practice"], "goal": ["reinforce", "advance"], "rating": 4.5, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c031"}, {"title": "მოქმედებები წილადებზე (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 5, "grade_max": 7, "level": 1, "topics": ["frac", "num"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.5, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c032"}, {"title": "მოქმედებები წილადებზე (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 5, "grade_max": 7, "level": 2, "topics": ["frac", "num"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.5, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c033"}, {"title": "მოქმედებები წილადებზე (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 5, "grade_max": 7, "level": 3, "topics": ["frac", "num"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.3, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c034"}, {"title": "პერიმეტრი, ფართობი და მოცულობა (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 5, "grade_max": 8, "level": 1, "topics": ["geo", "meas"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 3.9, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c035"}, {"title": "პერიმეტრი, ფართობი და მოცულობა (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 5, "grade_max": 8, "level": 2, "topics": ["geo", "meas"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.3, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c036"}, {"title": "ლოგიკური და ოლიმპიადური ამოცანები (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 5, "grade_max": 9, "level": 2, "topics": ["olymp", "word"], "format": ["practice", "test"], "goal": ["advance"], "rating": 3.7, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c037"}, {"title": "ლოგიკური და ოლიმპიადური ამოცანები (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 5, "grade_max": 9, "level": 3, "topics": ["olymp", "word"], "format": ["practice", "test"], "goal": ["advance"], "rating": 4.6, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c038"}, {"title": "განტოლებები და უტოლობები (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 6, "grade_max": 9, "level": 1, "topics": ["eq", "alg"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam", "advance"], "rating": 4.1, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c039"}, {"title": "განტოლებები და უტოლობები (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 6, "grade_max": 9, "level": 2, "topics": ["eq", "alg"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam", "advance"], "rating": 4.6, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c040"}, {"title": "განტოლებები და უტოლობები (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 6, "grade_max": 9, "level": 3, "topics": ["eq", "alg"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam", "advance"], "rating": 4.4, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c041"}, {"title": "ალგებრული გამოსახულებები და სწრაფი გამრავლების ფორმულები (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 7, "grade_max": 9, "level": 1, "topics": ["alg"], "format": ["video", "practice"], "goal": ["reinforce", "advance"], "rating": 4.4, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c042"}, {"title": "ალგებრული გამოსახულებები და სწრაფი გამრავლების ფორმულები (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 7, "grade_max": 9, "level": 2, "topics": ["alg"], "format": ["video", "practice"], "goal": ["reinforce", "advance"], "rating": 3.9, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c043"}, {"title": "ალგებრული გამოსახულებები და სწრაფი გამრავლების ფორმულები (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 7, "grade_max": 9, "level": 3, "topics": ["alg"], "format": ["video", "practice"], "goal": ["reinforce", "advance"], "rating": 3.9, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c044"}, {"title": "სამკუთხედები და მათი თვისებები (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 7, "grade_max": 9, "level": 1, "topics": ["geo"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.8, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c045"}, {"title": "სამკუთხედები და მათი თვისებები (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 7, "grade_max": 9, "level": 2, "topics": ["geo"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.7, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c046"}, {"title": "სამკუთხედები და მათი თვისებები (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 7, "grade_max": 9, "level": 3, "topics": ["geo"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.6, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c047"}, {"title": "ფუნქციის შესავალი და გრაფიკები (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 8, "grade_max": 10, "level": 1, "topics": ["func"], "format": ["video", "practice"], "goal": ["reinforce", "advance"], "rating": 4.8, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c048"}, {"title": "ფუნქციის შესავალი და გრაფიკები (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 8, "grade_max": 10, "level": 2, "topics": ["func"], "format": ["video", "practice"], "goal": ["reinforce", "advance"], "rating": 4.2, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c049"}, {"title": "ფუნქციის შესავალი და გრაფიკები (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 8, "grade_max": 10, "level": 3, "topics": ["func"], "format": ["video", "practice"], "goal": ["reinforce", "advance"], "rating": 3.7, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c050"}, {"title": "ტექსტური ამოცანები განტოლებებით (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 7, "grade_max": 10, "level": 2, "topics": ["word", "eq"], "format": ["practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.0, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c051"}, {"title": "ტექსტური ამოცანები განტოლებებით (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 7, "grade_max": 10, "level": 3, "topics": ["word", "eq"], "format": ["practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.3, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c052"}, {"title": "კვადრატული განტოლებები (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 8, "grade_max": 10, "level": 2, "topics": ["eq", "alg"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.0, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c053"}, {"title": "კვადრატული განტოლებები (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 8, "grade_max": 10, "level": 3, "topics": ["eq", "alg"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam"], "rating": 4.1, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c054"}, {"title": "ალბათობა და სტატისტიკის საფუძვლები (საბაზისო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 8, "grade_max": 11, "level": 1, "topics": ["stat"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.7, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c055"}, {"title": "ალბათობა და სტატისტიკის საფუძვლები (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 8, "grade_max": 11, "level": 2, "topics": ["stat"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.4, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c056"}, {"title": "ალბათობა და სტატისტიკის საფუძვლები (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 8, "grade_max": 11, "level": 3, "topics": ["stat"], "format": ["video", "practice"], "goal": ["reinforce"], "rating": 4.3, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c057"}, {"title": "ტრიგონომეტრიის საფუძვლები (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 9, "grade_max": 11, "level": 2, "topics": ["trig"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam", "advance"], "rating": 3.6, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c058"}, {"title": "ტრიგონომეტრიის საფუძვლები (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 9, "grade_max": 11, "level": 3, "topics": ["trig"], "format": ["video", "practice", "test"], "goal": ["reinforce", "exam", "advance"], "rating": 4.5, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c059"}, {"title": "სტერეომეტრია: სხეულები (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 9, "grade_max": 12, "level": 2, "topics": ["geo", "meas"], "format": ["video", "practice"], "goal": ["reinforce", "exam"], "rating": 4.0, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c060"}, {"title": "სტერეომეტრია: სხეულები (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 9, "grade_max": 12, "level": 3, "topics": ["geo", "meas"], "format": ["video", "practice"], "goal": ["reinforce", "exam"], "rating": 4.1, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c061"}, {"title": "წარმოებული: გაგება და გამოყენება (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 11, "grade_max": 12, "level": 2, "topics": ["calc", "func"], "format": ["video", "practice"], "goal": ["advance", "exam"], "rating": 4.1, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c062"}, {"title": "წარმოებული: გაგება და გამოყენება (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 11, "grade_max": 12, "level": 3, "topics": ["calc", "func"], "format": ["video", "practice"], "goal": ["advance", "exam"], "rating": 4.3, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c063"}, {"title": "ინტეგრალის შესავალი (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 11, "grade_max": 12, "level": 3, "topics": ["calc"], "format": ["video", "practice"], "goal": ["advance"], "rating": 4.2, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c064"}, {"title": "ეროვნული გამოცდები: ალგებრა და ფუნქციები (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 11, "grade_max": 12, "level": 2, "topics": ["alg", "func", "eq"], "format": ["test", "practice"], "goal": ["exam"], "rating": 3.7, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c065"}, {"title": "ეროვნული გამოცდები: ალგებრა და ფუნქციები (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 11, "grade_max": 12, "level": 3, "topics": ["alg", "func", "eq"], "format": ["test", "practice"], "goal": ["exam"], "rating": 4.2, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c066"}, {"title": "ეროვნული გამოცდები: გეომეტრია (საშუალო)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 11, "grade_max": 12, "level": 2, "topics": ["geo", "trig"], "format": ["test", "practice"], "goal": ["exam"], "rating": 4.5, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c067"}, {"title": "ეროვნული გამოცდები: გეომეტრია (გაღრმავებული)", "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)", "grade_min": 11, "grade_max": 12, "level": 3, "topics": ["geo", "trig"], "format": ["test", "practice"], "goal": ["exam"], "rating": 4.3, "language": "ka", "url": "", "source": "დემო მონაცემი", "kind": "demo", "id": "c068"}]};
+
+</script>
+<script>
+/**
+ * recommender.js - მათემატიკის კურსების რეკომენდაციის ბირთვი.
+ * შინაარსზე დაფუძნებული (content-based) ორეტაპიანი ალგორითმი:
+ *   1) მკაცრი ფილტრი კლასის მიხედვით;
+ *   2) შეწონილი ქულა S = Σ w_i * C_i  (T, L, G, F, O, R).
+ * მოდული არ არის დამოკიდებული DOM-ზე, ამიტომ მუშაობს როგორც ბრაუზერში, ისე Node.js-ში (ტესტებისთვის).
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.Recommender = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  /** წონები. original5 = წინა ეტაპზე (დავალება 2) შემოთავაზებული მოდელი. */
+  const WEIGHT_PRESETS = {
+    original5: { topic: 0.35, level: 0.25, grade: 0.20, format: 0.10, goal: 0.0, rating: 0.10 },
+    extended6: { topic: 0.30, level: 0.20, grade: 0.20, format: 0.10, goal: 0.10, rating: 0.10 },
+  };
+  const DEFAULT_WEIGHTS = WEIGHT_PRESETS.extended6;
+  const MAX_GRADE_GAP = 2; // მკაცრი ფილტრი: დიაპაზონამდე მანძილი > 2 -> გამოირიცხება
+
+  const COMPONENT_LABELS = {
+    topic: "თემა (T)", level: "დონე (L)", grade: "კლასი (G)",
+    format: "ფორმატი (F)", goal: "მიზანი (O)", rating: "შეფასება (R)",
+  };
+
+  // ---------- პროფილის მოდული ----------
+  /** ფორმის პასუხებიდან სტრუქტურირებული პროფილის აგება + ვალიდაცია. */
+  function buildProfile(raw) {
+    const grade = Number(raw && raw.grade);
+    if (!Number.isInteger(grade) || grade < 1 || grade > 12) throw new Error("კლასი უნდა იყოს 1-12");
+    const level = Number(raw.level);
+    if (![1, 2, 3].includes(level)) throw new Error("დონე უნდა იყოს 1, 2 ან 3");
+    const uniq = (a) => Array.from(new Set(Array.isArray(a) ? a : []));
+    return {
+      grade, level,
+      topics: uniq(raw.topics),
+      formats: uniq(raw.formats),
+      goal: raw.goal || null,
+    };
+  }
+
+  // ---------- ფილტრაციის მოდული ----------
+  /** მანძილი მოსწავლის კლასიდან კურსის [grade_min, grade_max] დიაპაზონამდე (0 თუ დიაპაზონშია). */
+  function gradeDistance(grade, course) {
+    if (grade < course.grade_min) return course.grade_min - grade;
+    if (grade > course.grade_max) return grade - course.grade_max;
+    return 0;
+  }
+  function filterByGrade(profile, courses, maxGap = MAX_GRADE_GAP) {
+    return courses.filter((c) => gradeDistance(profile.grade, c) <= maxGap);
+  }
+
+  // ---------- ქულების კომპონენტები (ყველა [0,1]) ----------
+  /** T: ბინარული ვექტორების კოსინუსური მსგავსება = |A∩B| / sqrt(|A|·|B|). null თუ თემა არ არჩეულა. */
+  function topicScore(userTopics, courseTopics) {
+    if (!userTopics.length) return null;
+    if (!courseTopics.length) return 0;
+    const set = new Set(courseTopics);
+    const inter = userTopics.filter((t) => set.has(t)).length;
+    return inter / Math.sqrt(userTopics.length * courseTopics.length);
+  }
+  /** L = 1 − |lu − lc| / 2 */
+  function levelScore(lu, lc) { return 1 - Math.abs(lu - lc) / 2; }
+  /** G = 1 დიაპაზონში; სხვაგან max(0, 1 − d/3) */
+  function gradeScore(d) { return d === 0 ? 1 : Math.max(0, 1 - d / 3); }
+  /** F: არჩეული ფორმატებიდან კურსში არსებულთა წილი. null თუ პრეფერენცია არ არის. */
+  function formatScore(userFormats, courseFormats) {
+    if (!userFormats.length) return null;
+    const set = new Set(courseFormats);
+    return userFormats.filter((f) => set.has(f)).length / userFormats.length;
+  }
+  /** O: კურსი ემსახურება არჩეულ მიზანს (1/0). null თუ მიზანი არ არის არჩეული. */
+  function goalScore(userGoal, courseGoals) {
+    if (!userGoal) return null;
+    return courseGoals.includes(userGoal) ? 1 : 0;
+  }
+  /** R = rating / 5 */
+  function ratingScore(r) { return Math.min(1, Math.max(0, r / 5)); }
+
+  // ---------- ქულების მოდული ----------
+  /**
+   * ნულოვანი წონის კომპონენტები და ის კომპონენტები, რომლებიც მომხმარებელმა არ მიუთითა (null),
+   * გამოირიცხება, დარჩენილი წონები კი ისე ნორმირდება, რომ ჯამი 1 იყოს.
+   */
+  function scoreCourse(profile, course, weights = DEFAULT_WEIGHTS) {
+    const d = gradeDistance(profile.grade, course);
+    const comps = {
+      topic: topicScore(profile.topics, course.topics),
+      level: levelScore(profile.level, course.level),
+      grade: gradeScore(d),
+      format: formatScore(profile.formats, course.format),
+      goal: goalScore(profile.goal, course.goal),
+      rating: ratingScore(course.rating),
+    };
+    let wSum = 0;
+    for (const k in comps) if (comps[k] !== null && weights[k] > 0) wSum += weights[k];
+    const contributions = {};
+    let score = 0;
+    for (const k in comps) {
+      const active = comps[k] !== null && weights[k] > 0 && wSum > 0;
+      contributions[k] = active ? (weights[k] / wSum) * comps[k] : 0;
+      score += contributions[k];
+    }
+    return { score, components: comps, contributions, distance: d };
+  }
+
+  // ---------- ახსნის მოდული ----------
+  function explain(profile, course, scored, vocab) {
+    const tl = (k) => (vocab && vocab.topics && vocab.topics[k]) || k;
+    const parts = [];
+    if (scored.distance === 0) parts.push(`შეესაბამება თქვენს კლასს (${profile.grade})`);
+    else parts.push(`კლასის დიაპაზონს ${scored.distance} კლასით სცდება (${course.grade_min}-${course.grade_max})`);
+    if (scored.components.level === 1) parts.push("დონე ემთხვევა");
+    else if (scored.components.level === 0.5) parts.push("დონე ერთი საფეხურით განსხვავდება");
+    const common = profile.topics.filter((t) => course.topics.includes(t));
+    if (common.length) parts.push("ემთხვევა თემები: " + common.map(tl).join(", "));
+    if (scored.components.goal === 1) parts.push("ემსახურება არჩეულ მიზანს");
+    if (scored.components.format > 0 && profile.formats.length) {
+      const fc = profile.formats.filter((f) => course.format.includes(f)).length;
+      parts.push(`ფორმატი: ${fc}/${profile.formats.length} სასურველიდან`);
+    }
+    return parts.join(" · ");
+  }
+
+  /**
+   * მთავარი ფუნქცია.
+   * @param profile  buildProfile-ის შედეგი
+   * @param courses  კურსების სია
+   * @param opts     { weights, k, vocab, extraFilter(course)->bool }
+   */
+  function recommend(profile, courses, opts = {}) {
+    const weights = opts.weights || DEFAULT_WEIGHTS;
+    const candidates = filterByGrade(profile, courses).filter(opts.extraFilter || (() => true));
+    const ranked = candidates
+      .map((c) => {
+        const s = scoreCourse(profile, c, weights);
+        return { course: c, ...s, explanation: explain(profile, c, s, opts.vocab) };
+      })
+      .sort((a, b) => b.score - a.score || b.course.rating - a.course.rating || a.course.id.localeCompare(b.course.id));
+    return { total: courses.length, candidates: candidates.length, results: opts.k ? ranked.slice(0, opts.k) : ranked };
+  }
+
+  return {
+    WEIGHT_PRESETS, DEFAULT_WEIGHTS, MAX_GRADE_GAP, COMPONENT_LABELS,
+    buildProfile, gradeDistance, filterByGrade,
+    topicScore, levelScore, gradeScore, formatScore, goalScore, ratingScore,
+    scoreCourse, explain, recommend,
+  };
+});
+
+</script>
+<script>
+/* app.js - ინტერფეისი: ფორმა -> პროფილი -> რეკომენდაცია -> ბარათები + ახსნა + წონების ლაბორატორია */
+(function () {
+  "use strict";
+  const R = window.Recommender;
+  const DATA = window.COURSES_DATA;
+  const V = DATA.vocab;
+  const COURSES = DATA.courses;
+  const $ = (s) => document.querySelector(s);
+
+  const EXAMPLE = { grade: 7, level: 2, topics: ["eq", "alg"], formats: ["video", "test"], goal: "reinforce" };
+  const state = { profile: { ...EXAMPLE }, weights: { ...R.DEFAULT_WEIGHTS }, filters: { lang: "", minRating: 0, k: 10, q: "" } };
+  const COLORS = { topic: "var(--c-topic)", level: "var(--c-level)", grade: "var(--c-grade)", format: "var(--c-format)", goal: "var(--c-goal)", rating: "var(--c-rating)" };
+  const KEYS = Object.keys(COLORS);
+
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const k in attrs || {}) {
+      if (k === "class") el.className = attrs[k];
+      else if (k === "text") el.textContent = attrs[k];
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] !== false && attrs[k] != null) el.setAttribute(k, attrs[k]);
+    }
+    for (const kid of kids.flat()) if (kid != null) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+    return el;
+  }
+  const safe = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* წვდომა შეზღუდულია */ } },
+  };
+
+  // ---------- ფორმის აგება ----------
+  function option(type, name, value, label, checked) {
+    const id = `${name}-${value}`;
+    const input = h("input", { type, name, value: String(value), id, checked: checked ? "" : false });
+    return h("label", { class: "opt", for: id }, input, h("span", { text: label }));
+  }
+  function buildForm() {
+    const g = $("#grade-group");
+    for (let i = 1; i <= 12; i++) g.append(option("radio", "grade", i, String(i)));
+    const lv = $("#level-group");
+    for (const k in V.levels) lv.append(option("radio", "level", k, V.levels[k]));
+    for (const k in V.topics) $("#topic-group").append(option("checkbox", "topic", k, V.topics[k]));
+    for (const k in V.formats) $("#format-group").append(option("checkbox", "format", k, V.formats[k]));
+    for (const k in V.goals) $("#goal-group").append(option("radio", "goal", k, V.goals[k]));
+  }
+  function writeForm(p) {
+    document.querySelectorAll('input[name="grade"]').forEach((i) => (i.checked = Number(i.value) === p.grade));
+    document.querySelectorAll('input[name="level"]').forEach((i) => (i.checked = Number(i.value) === p.level));
+    document.querySelectorAll('input[name="topic"]').forEach((i) => (i.checked = p.topics.includes(i.value)));
+    document.querySelectorAll('input[name="format"]').forEach((i) => (i.checked = p.formats.includes(i.value)));
+    document.querySelectorAll('input[name="goal"]').forEach((i) => (i.checked = p.goal === i.value));
+  }
+  function readForm() {
+    const val = (n) => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+    const all = (n) => Array.from(document.querySelectorAll(`input[name="${n}"]:checked`)).map((i) => i.value);
+    return { grade: val("grade"), level: val("level"), topics: all("topic"), formats: all("format"), goal: val("goal") || null };
+  }
+
+  // ---------- ლეგენდა ----------
+  function buildLegend() {
+    const L = $("#legend");
+    L.replaceChildren(...KEYS.map((k) => h("span", {}, h("i", { style: `background:${COLORS[k]}` }), R.COMPONENT_LABELS[k])));
+  }
+
+  // ---------- რენდერი ----------
+  function matchesFilters(c) {
+    const f = state.filters;
+    if (f.lang && c.language !== f.lang) return false;
+    if (c.rating < f.minRating) return false;
+    if (f.q && !c.title.toLowerCase().includes(f.q.toLowerCase())) return false;
+    return true;
+  }
+  const gradeText = (c) => (c.grade_min === c.grade_max ? `${c.grade_min} კლ.` : `${c.grade_min}-${c.grade_max} კლ.`);
+  const pct = (x) => Math.round(x * 100);
+
+  function render() {
+    let profile;
+    try { profile = R.buildProfile(state.profile); } catch (e) {
+      $("#cards").replaceChildren(); $("#res-meta").textContent = "";
+      const em = $("#empty"); em.hidden = false; em.textContent = "აირჩიეთ კლასი და დონე, რომ რეკომენდაციები გამოჩნდეს."; return;
+    }
+    const out = R.recommend(profile, COURSES, { weights: state.weights, k: state.filters.k, vocab: V, extraFilter: matchesFilters });
+    $("#res-meta").textContent = `ბაზაში ${out.total} კურსია; კლასის ფილტრის შემდეგ დარჩა ${R.filterByGrade(profile, COURSES).length}, ფილტრებით ${out.candidates}. ნაჩვენებია ${out.results.length}.`;
+    const list = $("#cards"); const em = $("#empty");
+    if (!out.results.length) {
+      list.replaceChildren(); em.hidden = false;
+      em.textContent = "ამ პირობებით კურსი ვერ მოიძებნა. სცადეთ ენის ან შეფასების ფილტრის მოხსნა.";
+      return;
+    }
+    em.hidden = true;
+    list.replaceChildren(...out.results.map((r, i) => card(r, i + 1)));
+  }
+
+  function stackBar(r) {
+    const bar = h("div", { class: "stack", role: "img", "aria-label": "ქულის დაშლა კომპონენტებად" });
+    for (const k of KEYS) if (r.contributions[k] > 0) bar.append(h("i", { style: `width:${(r.contributions[k] * 100).toFixed(2)}%;background:${COLORS[k]}`, title: `${R.COMPONENT_LABELS[k]}: ${pct(r.contributions[k])}%` }));
+    return bar;
+  }
+  function card(r, rank) {
+    const c = r.course;
+    const badges = [gradeText(c), V.levels[c.level], c.format.map((f) => V.formats[f]).join(", "), c.language === "ka" ? "ქართული" : "English", `★ ${c.rating.toFixed(1)}`]
+      .map((t) => h("span", { class: "badge", text: t }));
+    if (c.kind === "demo") badges.push(h("span", { class: "badge demo", text: "ნიმუში", title: "ნიმუშის ჩანაწერი, რეალური რესურსით ჩასანაცვლებელი" }));
+    const acts = [h("button", { type: "button", text: "ქულის დეტალები", onclick: () => openDetail(r) })];
+    if (c.url) acts.push(h("a", { href: c.url, target: "_blank", rel: "noopener", text: "კურსის გახსნა ↗" }));
+    return h("li", { class: "card" },
+      h("div", { class: "rank", text: String(rank) }),
+      h("div", {}, h("h3", { text: c.title }), h("div", { class: "badges" }, badges)),
+      h("div", { class: "score" }, h("b", { text: pct(r.score) + "%" }), h("small", { text: "შესაბამისობა" })),
+      stackBar(r),
+      h("p", { class: "why", text: r.explanation }),
+      h("div", { class: "acts" }, acts));
+  }
+
+  function openDetail(r) {
+    const c = r.course; const dlg = $("#detail");
+    const wsum = KEYS.reduce((s, k) => s + (r.components[k] !== null && state.weights[k] > 0 ? state.weights[k] : 0), 0);
+    const rows = KEYS.map((k) => {
+      const v = r.components[k]; const w = v !== null && state.weights[k] > 0 && wsum ? state.weights[k] / wsum : 0;
+      return h("tr", {}, h("td", {}, h("span", { class: "dot", style: `display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${COLORS[k]}` }), R.COMPONENT_LABELS[k]),
+        h("td", { text: v === null ? "—" : v.toFixed(2) }), h("td", { text: pct(w) + "%" }), h("td", { text: r.contributions[k].toFixed(3) }));
+    });
+    const dl = [["პროვაიდერი", c.provider], ["კლასები", gradeText(c)], ["დონე", V.levels[c.level]], ["თემები", c.topics.map((t) => V.topics[t]).join(", ")],
+      ["ფორმატი", c.format.map((f) => V.formats[f]).join(", ")], ["მიზანი", c.goal.map((g) => V.goals[g]).join(", ")], ["ენა", c.language === "ka" ? "ქართული" : "English"],
+      ["შეფასება", c.rating.toFixed(1) + " / 5 (საწყისი)"], ["წყარო", c.source]];
+    const dlEl = h("dl", { class: "dl" }); dl.forEach(([a, b]) => dlEl.append(h("dt", { text: a }), h("dd", { text: b })));
+    if (c.url) { dlEl.append(h("dt", { text: "ბმული" }), h("dd", {}, h("a", { href: c.url, target: "_blank", rel: "noopener", text: c.url }))); }
+    dlg.replaceChildren(h("div", { class: "dlg" },
+      h("h3", { text: c.title }), dlEl,
+      h("div", { class: "tw" }, h("table", {}, h("thead", {}, h("tr", {}, ["კომპონენტი", "მნიშვნელობა", "წონა", "წვლილი"].map((t) => h("th", { text: t })))), h("tbody", {}, rows),
+        h("tfoot", {}, h("tr", {}, h("th", { text: "ჯამი S" }), h("th", {}), h("th", {}), h("th", { text: r.score.toFixed(3) }))))),
+      h("p", { class: "note", text: "„—“ ნიშნავს, რომ მომხმარებელმა პარამეტრი არ მიუთითა; ასეთი კომპონენტი ქულაში არ მონაწილეობს და დარჩენილი წონები ნორმირდება." }),
+      h("button", { class: "btn", type: "button", text: "დახურვა", onclick: () => dlg.close() })));
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+
+  // ---------- წონების ლაბორატორია ----------
+  function buildSliders() {
+    const box = $("#sliders"); box.replaceChildren();
+    for (const k of KEYS) {
+      const out = h("output", { id: `wv-${k}`, text: "" });
+      const input = h("input", { type: "range", min: "0", max: "100", step: "5", id: `w-${k}`, value: String(Math.round(state.weights[k] * 100)),
+        oninput: (e) => { state.weights[k] = Number(e.target.value) / 100; syncSliderText(); render(); } });
+      box.append(h("div", { class: "sl" }, h("label", { for: `w-${k}` }, h("span", {}, h("span", { class: "dot", style: `background:${COLORS[k]}` }), R.COMPONENT_LABELS[k]), out), input));
+    }
+    syncSliderText();
+  }
+  function syncSliderText() {
+    const sum = KEYS.reduce((s, k) => s + state.weights[k], 0);
+    for (const k of KEYS) {
+      $(`#wv-${k}`).textContent = sum ? `${pct(state.weights[k] / sum)}%` : "0%";
+      $(`#w-${k}`).value = String(Math.round(state.weights[k] * 100));
+    }
+    $("#w-note").textContent = sum ? "წონები ავტომატურად ნორმირდება ისე, რომ ჯამი 100% იყოს." : "ყველა წონა ნულია: ქულები ვერ დაითვლება, აირჩიეთ ერთი მაინც.";
+  }
+  function setPreset(name) {
+    state.weights = name === "equal" ? Object.fromEntries(KEYS.map((k) => [k, 1 / 6])) : { ...R.WEIGHT_PRESETS[name] };
+    syncSliderText(); render();
+  }
+
+  // ---------- ინიციალიზაცია ----------
+  function init() {
+    buildForm(); buildLegend(); buildSliders();
+    const saved = safe.get("mcr-profile");
+    if (saved) { try { const p = JSON.parse(saved); if (p && p.grade) state.profile = p; } catch (e) { /* უგულებელყოფა */ } }
+    writeForm(state.profile);
+
+    $("#profile").addEventListener("change", () => {
+      const f = readForm();
+      state.profile = { grade: f.grade ? Number(f.grade) : null, level: f.level ? Number(f.level) : null, topics: f.topics, formats: f.formats, goal: f.goal };
+      safe.set("mcr-profile", JSON.stringify(state.profile)); render();
+    });
+    $("#reset").addEventListener("click", () => { state.profile = { grade: null, level: null, topics: [], formats: [], goal: null }; writeForm({ grade: 0, level: 0, topics: [], formats: [], goal: null }); safe.set("mcr-profile", JSON.stringify(state.profile)); render(); });
+    $("#f-lang").addEventListener("change", (e) => { state.filters.lang = e.target.value; render(); });
+    $("#f-rating").addEventListener("change", (e) => { state.filters.minRating = Number(e.target.value); render(); });
+    $("#f-k").addEventListener("change", (e) => { state.filters.k = Number(e.target.value); render(); });
+    $("#f-q").addEventListener("input", (e) => { state.filters.q = e.target.value.trim(); render(); });
+    document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => setPreset(b.dataset.preset)));
+    $("#theme-toggle").addEventListener("click", () => {
+      const root = document.documentElement; const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+    });
+    $("#detail").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+    render();
+  }
+  init();
+})();
+
+</script>

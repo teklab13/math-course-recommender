@@ -1,0 +1,1736 @@
+{
+ "meta": {
+  "version": "0.1",
+  "count": 68,
+  "note": "kind=demo ჩანაწერები და ყველა rating საწყისი ნიმუშია; საბოლოო ვერსიაში ექსპერტულად დასაზუსტებელია."
+ },
+ "vocab": {
+  "topics": {
+   "num": "რიცხვები და მოქმედებები",
+   "frac": "წილადები",
+   "dec": "ათწილადები და პროცენტი",
+   "eq": "განტოლებები და უტოლობები",
+   "alg": "ალგებრული გამოსახულებები",
+   "geo": "გეომეტრია",
+   "func": "ფუნქციები და გრაფიკები",
+   "stat": "ალბათობა და სტატისტიკა",
+   "word": "ტექსტური ამოცანები",
+   "trig": "ტრიგონომეტრია",
+   "calc": "წარმოებული და ინტეგრალი",
+   "olymp": "ოლიმპიადური ამოცანები",
+   "meas": "გაზომვები"
+  },
+  "formats": {
+   "video": "ვიდეო",
+   "practice": "ამოცანები",
+   "test": "ტესტები",
+   "game": "თამაში"
+  },
+  "goals": {
+   "reinforce": "ცოდნის გამყარება",
+   "exam": "გამოცდისთვის მომზადება",
+   "advance": "გაღრმავება"
+  },
+  "levels": {
+   "1": "საბაზისო",
+   "2": "საშუალო",
+   "3": "გაღრმავებული"
+  }
+ },
+ "courses": [
+  {
+   "title": "Early math (ადრეული მათემატიკა)",
+   "provider": "Khan Academy",
+   "grade_min": 1,
+   "grade_max": 2,
+   "level": 1,
+   "topics": [
+    "num",
+    "meas",
+    "geo"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "game"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.5,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/early-math",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c001"
+  },
+  {
+   "title": "1st grade math (1-ლი კლასი)",
+   "provider": "Khan Academy",
+   "grade_min": 1,
+   "grade_max": 1,
+   "level": 1,
+   "topics": [
+    "num",
+    "meas",
+    "geo"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.6,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/cc-1st-grade-math",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c002"
+  },
+  {
+   "title": "2nd grade math (მე-2 კლასი)",
+   "provider": "Khan Academy",
+   "grade_min": 2,
+   "grade_max": 2,
+   "level": 1,
+   "topics": [
+    "num",
+    "meas",
+    "geo"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.6,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/cc-2nd-grade-math",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c003"
+  },
+  {
+   "title": "3rd grade math (მე-3 კლასი)",
+   "provider": "Khan Academy",
+   "grade_min": 3,
+   "grade_max": 3,
+   "level": 1,
+   "topics": [
+    "num",
+    "frac",
+    "geo",
+    "meas"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.6,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/cc-third-grade-math",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c004"
+  },
+  {
+   "title": "4th grade math (მე-4 კლასი)",
+   "provider": "Khan Academy",
+   "grade_min": 4,
+   "grade_max": 4,
+   "level": 1,
+   "topics": [
+    "num",
+    "frac",
+    "geo",
+    "meas"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.6,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/cc-fourth-grade-math",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c005"
+  },
+  {
+   "title": "5th grade math (მე-5 კლასი)",
+   "provider": "Khan Academy",
+   "grade_min": 5,
+   "grade_max": 5,
+   "level": 2,
+   "topics": [
+    "dec",
+    "frac",
+    "geo",
+    "meas"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.6,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/cc-fifth-grade-math",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c006"
+  },
+  {
+   "title": "6th grade math (მე-6 კლასი)",
+   "provider": "Khan Academy",
+   "grade_min": 6,
+   "grade_max": 6,
+   "level": 2,
+   "topics": [
+    "num",
+    "eq",
+    "stat",
+    "geo",
+    "word"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.6,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/cc-sixth-grade-math",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c007"
+  },
+  {
+   "title": "7th grade math (მე-7 კლასი)",
+   "provider": "Khan Academy",
+   "grade_min": 7,
+   "grade_max": 7,
+   "level": 2,
+   "topics": [
+    "dec",
+    "eq",
+    "geo",
+    "stat"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.6,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/cc-seventh-grade-math",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c008"
+  },
+  {
+   "title": "8th grade math (მე-8 კლასი)",
+   "provider": "Khan Academy",
+   "grade_min": 8,
+   "grade_max": 8,
+   "level": 2,
+   "topics": [
+    "eq",
+    "func",
+    "geo",
+    "alg"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.6,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/cc-eighth-grade-math",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c009"
+  },
+  {
+   "title": "Arithmetic (არითმეტიკა)",
+   "provider": "Khan Academy",
+   "grade_min": 3,
+   "grade_max": 6,
+   "level": 1,
+   "topics": [
+    "num",
+    "frac",
+    "dec"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.5,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/arithmetic",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c010"
+  },
+  {
+   "title": "Basic geometry and measurement",
+   "provider": "Khan Academy",
+   "grade_min": 4,
+   "grade_max": 7,
+   "level": 1,
+   "topics": [
+    "geo",
+    "meas"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.4,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/basic-geo",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c011"
+  },
+  {
+   "title": "Pre-algebra (ალგებრის წინარე)",
+   "provider": "Khan Academy",
+   "grade_min": 6,
+   "grade_max": 8,
+   "level": 2,
+   "topics": [
+    "alg",
+    "eq",
+    "num",
+    "frac"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "advance"
+   ],
+   "rating": 4.5,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/pre-algebra",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c012"
+  },
+  {
+   "title": "Algebra basics",
+   "provider": "Khan Academy",
+   "grade_min": 7,
+   "grade_max": 9,
+   "level": 1,
+   "topics": [
+    "alg",
+    "eq"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.5,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/algebra-basics",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c013"
+  },
+  {
+   "title": "Algebra 1",
+   "provider": "Khan Academy",
+   "grade_min": 8,
+   "grade_max": 10,
+   "level": 2,
+   "topics": [
+    "alg",
+    "eq",
+    "func",
+    "word"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.7,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/algebra",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c014"
+  },
+  {
+   "title": "Geometry",
+   "provider": "Khan Academy",
+   "grade_min": 9,
+   "grade_max": 10,
+   "level": 2,
+   "topics": [
+    "geo"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.5,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/geometry",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c015"
+  },
+  {
+   "title": "Algebra 2",
+   "provider": "Khan Academy",
+   "grade_min": 10,
+   "grade_max": 11,
+   "level": 3,
+   "topics": [
+    "alg",
+    "func",
+    "eq"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "advance",
+    "exam"
+   ],
+   "rating": 4.6,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/algebra2",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c016"
+  },
+  {
+   "title": "Trigonometry",
+   "provider": "Khan Academy",
+   "grade_min": 10,
+   "grade_max": 12,
+   "level": 3,
+   "topics": [
+    "trig",
+    "func"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "advance"
+   ],
+   "rating": 4.5,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/trigonometry",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c017"
+  },
+  {
+   "title": "Precalculus",
+   "provider": "Khan Academy",
+   "grade_min": 11,
+   "grade_max": 12,
+   "level": 3,
+   "topics": [
+    "func",
+    "trig",
+    "alg"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "advance",
+    "exam"
+   ],
+   "rating": 4.6,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/precalculus",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c018"
+  },
+  {
+   "title": "Statistics and probability",
+   "provider": "Khan Academy",
+   "grade_min": 7,
+   "grade_max": 12,
+   "level": 2,
+   "topics": [
+    "stat"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "advance"
+   ],
+   "rating": 4.6,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/statistics-probability",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c019"
+  },
+  {
+   "title": "AP Calculus AB",
+   "provider": "Khan Academy",
+   "grade_min": 11,
+   "grade_max": 12,
+   "level": 3,
+   "topics": [
+    "calc",
+    "func"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "advance",
+    "exam"
+   ],
+   "rating": 4.7,
+   "language": "en",
+   "url": "https://www.khanacademy.org/math/ap-calculus-ab",
+   "source": "Khan Academy",
+   "kind": "platform",
+   "id": "c020"
+  },
+  {
+   "title": "ათვლა და მოქმედებები 100-ის ფარგლებში (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 1,
+   "grade_max": 3,
+   "level": 1,
+   "topics": [
+    "num"
+   ],
+   "format": [
+    "video",
+    "game"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 3.7,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c021"
+  },
+  {
+   "title": "ფიგურები და გაზომვა დაწყებითში (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 1,
+   "grade_max": 4,
+   "level": 1,
+   "topics": [
+    "geo",
+    "meas"
+   ],
+   "format": [
+    "video",
+    "game"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.2,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c022"
+  },
+  {
+   "title": "გამრავლების ტაბულა თამაშებით (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 2,
+   "grade_max": 4,
+   "level": 1,
+   "topics": [
+    "num"
+   ],
+   "format": [
+    "game",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.2,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c023"
+  },
+  {
+   "title": "გამრავლების ტაბულა თამაშებით (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 2,
+   "grade_max": 4,
+   "level": 2,
+   "topics": [
+    "num"
+   ],
+   "format": [
+    "game",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.6,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c024"
+  },
+  {
+   "title": "წილადების პირველი ნაბიჯები (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 3,
+   "grade_max": 5,
+   "level": 1,
+   "topics": [
+    "frac"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 3.7,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c025"
+  },
+  {
+   "title": "წილადების პირველი ნაბიჯები (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 3,
+   "grade_max": 5,
+   "level": 2,
+   "topics": [
+    "frac"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 3.9,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c026"
+  },
+  {
+   "title": "ტექსტური ამოცანები დაწყებით საფეხურზე (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 2,
+   "grade_max": 5,
+   "level": 1,
+   "topics": [
+    "word",
+    "num"
+   ],
+   "format": [
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.3,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c027"
+  },
+  {
+   "title": "ტექსტური ამოცანები დაწყებით საფეხურზე (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 2,
+   "grade_max": 5,
+   "level": 2,
+   "topics": [
+    "word",
+    "num"
+   ],
+   "format": [
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.3,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c028"
+  },
+  {
+   "title": "ათწილადები და პროცენტი (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 5,
+   "grade_max": 7,
+   "level": 1,
+   "topics": [
+    "dec",
+    "num"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "advance"
+   ],
+   "rating": 4.5,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c029"
+  },
+  {
+   "title": "ათწილადები და პროცენტი (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 5,
+   "grade_max": 7,
+   "level": 2,
+   "topics": [
+    "dec",
+    "num"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "advance"
+   ],
+   "rating": 4.3,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c030"
+  },
+  {
+   "title": "ათწილადები და პროცენტი (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 5,
+   "grade_max": 7,
+   "level": 3,
+   "topics": [
+    "dec",
+    "num"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "advance"
+   ],
+   "rating": 4.5,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c031"
+  },
+  {
+   "title": "მოქმედებები წილადებზე (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 5,
+   "grade_max": 7,
+   "level": 1,
+   "topics": [
+    "frac",
+    "num"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.5,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c032"
+  },
+  {
+   "title": "მოქმედებები წილადებზე (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 5,
+   "grade_max": 7,
+   "level": 2,
+   "topics": [
+    "frac",
+    "num"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.5,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c033"
+  },
+  {
+   "title": "მოქმედებები წილადებზე (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 5,
+   "grade_max": 7,
+   "level": 3,
+   "topics": [
+    "frac",
+    "num"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.3,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c034"
+  },
+  {
+   "title": "პერიმეტრი, ფართობი და მოცულობა (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 5,
+   "grade_max": 8,
+   "level": 1,
+   "topics": [
+    "geo",
+    "meas"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 3.9,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c035"
+  },
+  {
+   "title": "პერიმეტრი, ფართობი და მოცულობა (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 5,
+   "grade_max": 8,
+   "level": 2,
+   "topics": [
+    "geo",
+    "meas"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.3,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c036"
+  },
+  {
+   "title": "ლოგიკური და ოლიმპიადური ამოცანები (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 5,
+   "grade_max": 9,
+   "level": 2,
+   "topics": [
+    "olymp",
+    "word"
+   ],
+   "format": [
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "advance"
+   ],
+   "rating": 3.7,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c037"
+  },
+  {
+   "title": "ლოგიკური და ოლიმპიადური ამოცანები (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 5,
+   "grade_max": 9,
+   "level": 3,
+   "topics": [
+    "olymp",
+    "word"
+   ],
+   "format": [
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "advance"
+   ],
+   "rating": 4.6,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c038"
+  },
+  {
+   "title": "განტოლებები და უტოლობები (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 6,
+   "grade_max": 9,
+   "level": 1,
+   "topics": [
+    "eq",
+    "alg"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam",
+    "advance"
+   ],
+   "rating": 4.1,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c039"
+  },
+  {
+   "title": "განტოლებები და უტოლობები (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 6,
+   "grade_max": 9,
+   "level": 2,
+   "topics": [
+    "eq",
+    "alg"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam",
+    "advance"
+   ],
+   "rating": 4.6,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c040"
+  },
+  {
+   "title": "განტოლებები და უტოლობები (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 6,
+   "grade_max": 9,
+   "level": 3,
+   "topics": [
+    "eq",
+    "alg"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam",
+    "advance"
+   ],
+   "rating": 4.4,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c041"
+  },
+  {
+   "title": "ალგებრული გამოსახულებები და სწრაფი გამრავლების ფორმულები (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 7,
+   "grade_max": 9,
+   "level": 1,
+   "topics": [
+    "alg"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "advance"
+   ],
+   "rating": 4.4,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c042"
+  },
+  {
+   "title": "ალგებრული გამოსახულებები და სწრაფი გამრავლების ფორმულები (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 7,
+   "grade_max": 9,
+   "level": 2,
+   "topics": [
+    "alg"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "advance"
+   ],
+   "rating": 3.9,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c043"
+  },
+  {
+   "title": "ალგებრული გამოსახულებები და სწრაფი გამრავლების ფორმულები (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 7,
+   "grade_max": 9,
+   "level": 3,
+   "topics": [
+    "alg"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "advance"
+   ],
+   "rating": 3.9,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c044"
+  },
+  {
+   "title": "სამკუთხედები და მათი თვისებები (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 7,
+   "grade_max": 9,
+   "level": 1,
+   "topics": [
+    "geo"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.8,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c045"
+  },
+  {
+   "title": "სამკუთხედები და მათი თვისებები (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 7,
+   "grade_max": 9,
+   "level": 2,
+   "topics": [
+    "geo"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.7,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c046"
+  },
+  {
+   "title": "სამკუთხედები და მათი თვისებები (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 7,
+   "grade_max": 9,
+   "level": 3,
+   "topics": [
+    "geo"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.6,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c047"
+  },
+  {
+   "title": "ფუნქციის შესავალი და გრაფიკები (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 8,
+   "grade_max": 10,
+   "level": 1,
+   "topics": [
+    "func"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "advance"
+   ],
+   "rating": 4.8,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c048"
+  },
+  {
+   "title": "ფუნქციის შესავალი და გრაფიკები (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 8,
+   "grade_max": 10,
+   "level": 2,
+   "topics": [
+    "func"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "advance"
+   ],
+   "rating": 4.2,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c049"
+  },
+  {
+   "title": "ფუნქციის შესავალი და გრაფიკები (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 8,
+   "grade_max": 10,
+   "level": 3,
+   "topics": [
+    "func"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "advance"
+   ],
+   "rating": 3.7,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c050"
+  },
+  {
+   "title": "ტექსტური ამოცანები განტოლებებით (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 7,
+   "grade_max": 10,
+   "level": 2,
+   "topics": [
+    "word",
+    "eq"
+   ],
+   "format": [
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.0,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c051"
+  },
+  {
+   "title": "ტექსტური ამოცანები განტოლებებით (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 7,
+   "grade_max": 10,
+   "level": 3,
+   "topics": [
+    "word",
+    "eq"
+   ],
+   "format": [
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.3,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c052"
+  },
+  {
+   "title": "კვადრატული განტოლებები (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 8,
+   "grade_max": 10,
+   "level": 2,
+   "topics": [
+    "eq",
+    "alg"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.0,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c053"
+  },
+  {
+   "title": "კვადრატული განტოლებები (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 8,
+   "grade_max": 10,
+   "level": 3,
+   "topics": [
+    "eq",
+    "alg"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.1,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c054"
+  },
+  {
+   "title": "ალბათობა და სტატისტიკის საფუძვლები (საბაზისო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 8,
+   "grade_max": 11,
+   "level": 1,
+   "topics": [
+    "stat"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.7,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c055"
+  },
+  {
+   "title": "ალბათობა და სტატისტიკის საფუძვლები (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 8,
+   "grade_max": 11,
+   "level": 2,
+   "topics": [
+    "stat"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.4,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c056"
+  },
+  {
+   "title": "ალბათობა და სტატისტიკის საფუძვლები (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 8,
+   "grade_max": 11,
+   "level": 3,
+   "topics": [
+    "stat"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce"
+   ],
+   "rating": 4.3,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c057"
+  },
+  {
+   "title": "ტრიგონომეტრიის საფუძვლები (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 9,
+   "grade_max": 11,
+   "level": 2,
+   "topics": [
+    "trig"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam",
+    "advance"
+   ],
+   "rating": 3.6,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c058"
+  },
+  {
+   "title": "ტრიგონომეტრიის საფუძვლები (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 9,
+   "grade_max": 11,
+   "level": 3,
+   "topics": [
+    "trig"
+   ],
+   "format": [
+    "video",
+    "practice",
+    "test"
+   ],
+   "goal": [
+    "reinforce",
+    "exam",
+    "advance"
+   ],
+   "rating": 4.5,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c059"
+  },
+  {
+   "title": "სტერეომეტრია: სხეულები (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 9,
+   "grade_max": 12,
+   "level": 2,
+   "topics": [
+    "geo",
+    "meas"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.0,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c060"
+  },
+  {
+   "title": "სტერეომეტრია: სხეულები (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 9,
+   "grade_max": 12,
+   "level": 3,
+   "topics": [
+    "geo",
+    "meas"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "reinforce",
+    "exam"
+   ],
+   "rating": 4.1,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c061"
+  },
+  {
+   "title": "წარმოებული: გაგება და გამოყენება (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 11,
+   "grade_max": 12,
+   "level": 2,
+   "topics": [
+    "calc",
+    "func"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "advance",
+    "exam"
+   ],
+   "rating": 4.1,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c062"
+  },
+  {
+   "title": "წარმოებული: გაგება და გამოყენება (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 11,
+   "grade_max": 12,
+   "level": 3,
+   "topics": [
+    "calc",
+    "func"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "advance",
+    "exam"
+   ],
+   "rating": 4.3,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c063"
+  },
+  {
+   "title": "ინტეგრალის შესავალი (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 11,
+   "grade_max": 12,
+   "level": 3,
+   "topics": [
+    "calc"
+   ],
+   "format": [
+    "video",
+    "practice"
+   ],
+   "goal": [
+    "advance"
+   ],
+   "rating": 4.2,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c064"
+  },
+  {
+   "title": "ეროვნული გამოცდები: ალგებრა და ფუნქციები (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 11,
+   "grade_max": 12,
+   "level": 2,
+   "topics": [
+    "alg",
+    "func",
+    "eq"
+   ],
+   "format": [
+    "test",
+    "practice"
+   ],
+   "goal": [
+    "exam"
+   ],
+   "rating": 3.7,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c065"
+  },
+  {
+   "title": "ეროვნული გამოცდები: ალგებრა და ფუნქციები (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 11,
+   "grade_max": 12,
+   "level": 3,
+   "topics": [
+    "alg",
+    "func",
+    "eq"
+   ],
+   "format": [
+    "test",
+    "practice"
+   ],
+   "goal": [
+    "exam"
+   ],
+   "rating": 4.2,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c066"
+  },
+  {
+   "title": "ეროვნული გამოცდები: გეომეტრია (საშუალო)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 11,
+   "grade_max": 12,
+   "level": 2,
+   "topics": [
+    "geo",
+    "trig"
+   ],
+   "format": [
+    "test",
+    "practice"
+   ],
+   "goal": [
+    "exam"
+   ],
+   "rating": 4.5,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c067"
+  },
+  {
+   "title": "ეროვნული გამოცდები: გეომეტრია (გაღრმავებული)",
+   "provider": "ნიმუშის ჩანაწერი (ჩასანაცვლებელი)",
+   "grade_min": 11,
+   "grade_max": 12,
+   "level": 3,
+   "topics": [
+    "geo",
+    "trig"
+   ],
+   "format": [
+    "test",
+    "practice"
+   ],
+   "goal": [
+    "exam"
+   ],
+   "rating": 4.3,
+   "language": "ka",
+   "url": "",
+   "source": "დემო მონაცემი",
+   "kind": "demo",
+   "id": "c068"
+  }
+ ]
+}
